@@ -1,0 +1,19 @@
+# Source data and reference genome
+/data/
+/ref/
+*.bam
+*.bai
+*.sam
+*.cram
+*.fastq
+*.fastq.gz
+*.fa
+*.fa.gz
+*.fai
+
+# Intermediate results
+/results/trio.vcf.gz
+/results/trio.ann.vcf
+
+# System files
+.DS_Store
