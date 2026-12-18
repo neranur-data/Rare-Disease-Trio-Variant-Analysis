@@ -1,0 +1,41 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##bcftoolsVersion=1.25+htslib-1.25
+##bcftoolsCommand=mpileup -f ref/hg19_chr8.fa -a AD,DP results/father.bam results/mother.bam results/proband.bam
+##reference=file://ref/hg19_chr8.fa
+##contig=<ID=chr8,length=146364022>
+##ALT=<ID=*,Description="Represents allele(s) other than observed.">
+##INFO=<ID=INDEL,Number=0,Type=Flag,Description="Indicates that the variant is an INDEL.">
+##INFO=<ID=IDV,Number=1,Type=Integer,Description="Maximum number of raw reads supporting an indel">
+##INFO=<ID=IMF,Number=1,Type=Float,Description="Maximum fraction of raw reads supporting an indel">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Raw read depth">
+##INFO=<ID=VDB,Number=1,Type=Float,Description="Variant Distance Bias for filtering splice-site artefacts in RNA-seq data (bigger is better)",Version="3">
+##INFO=<ID=RPBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Read Position Bias (closer to 0 is better)">
+##INFO=<ID=MQBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Mapping Quality Bias (closer to 0 is better)">
+##INFO=<ID=BQBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Base Quality Bias (closer to 0 is better)">
+##INFO=<ID=MQSBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Mapping Quality vs Strand Bias (closer to 0 is better)">
+##INFO=<ID=SCBZ,Number=1,Type=Float,Description="Mann-Whitney U-z test of Soft-Clip Length Bias (closer to 0 is better)">
+##INFO=<ID=SGB,Number=1,Type=Float,Description="Segregation based metric, http://samtools.github.io/bcftools/rd-SegBias.pdf">
+##INFO=<ID=MQ0F,Number=1,Type=Float,Description="Fraction of MQ0 reads (smaller is better)">
+##FORMAT=<ID=PL,Number=G,Type=Integer,Description="List of Phred-scaled genotype likelihoods">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Number of high-quality bases">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths (high-quality bases)">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=AC,Number=A,Type=Integer,Description="Allele count in genotypes for each ALT allele, in the same order as listed">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total number of alleles in called genotypes">
+##INFO=<ID=DP4,Number=4,Type=Integer,Description="Number of high-quality ref-forward , ref-reverse, alt-forward and alt-reverse bases">
+##INFO=<ID=MQ,Number=1,Type=Float,Description="Average mapping quality">
+##bcftools_callVersion=1.25+htslib-1.25
+##bcftools_callCommand=call -mv -Oz -o results/trio.vcf.gz; Date=Fri Dec 18 11:11:29 2026
+##bcftools_filterVersion=1.25+htslib-1.25
+##bcftools_filterCommand=filter -i 'QUAL>=30 && INFO/DP>=10' -Oz -o results/trio.filt.vcf.gz results/trio.vcf.gz; Date=Fri Dec 18 11:16:26 2026
+##SnpEffVersion="5.4c (build 2026-02-23 07:25), by Pablo Cingolani"
+##SnpEffCmd="SnpEff  hg19 results/trio.filt.vcf.gz "
+##INFO=<ID=ANN,Number=.,Type=String,Description="Functional annotations: 'Allele | Annotation | Annotation_Impact | Gene_Name | Gene_ID | Feature_Type | Feature_ID | Transcript_BioType | Rank | HGVS.c | HGVS.p | cDNA.pos / cDNA.length | CDS.pos / CDS.length | AA.pos / AA.length | Distance | ERRORS / WARNINGS / INFO'">
+##INFO=<ID=LOF,Number=.,Type=String,Description="Predicted loss of function effects for this variant. Format: 'Gene_Name | Gene_ID | Number_of_transcripts_in_gene | Percent_of_transcripts_affected'">
+##INFO=<ID=NMD,Number=.,Type=String,Description="Predicted nonsense mediated decay effects for this variant. Format: 'Gene_Name | Gene_ID | Number_of_transcripts_in_gene | Percent_of_transcripts_affected'">
+##bcftools_viewVersion=1.25+htslib-1.25
+##bcftools_viewCommand=view -i 'GT[2]="1/1" && GT[0]="0/1" && GT[1]="0/1"' results/trio.ann.vcf; Date=Fri Dec 18 11:39:17 2026
+##bcftools_viewCommand=view -i 'CHROM="chr8" && POS=86385980' -Ov -o results/CA2_candidate.vcf results/adaylar.vcf; Date=Fri Dec 18 12:01:35 2026
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	father	mother	proband
+chr8	86385980	.	G	A	703.441	PASS	DP=198;VDB=6.98319e-06;SGB=-15.1005;RPBZ=0.266558;MQBZ=0;MQSBZ=0;BQBZ=-4.49884;SCBZ=0;MQ0F=0;AC=4;AN=6;DP4=14,50,19,115;MQ=60;ANN=A|stop_gained|HIGH|CA2|CA2|transcript|NM_000067.3|protein_coding|3/7|c.291G>A|p.Trp97*|366/1562|291/783|97/260||,A|intron_variant|MODIFIER|CA2|CA2|transcript|NM_001293675.1|protein_coding|2/5|c.49-573G>A||||||;LOF=(CA2|CA2|2|0.50);NMD=(CA2|CA2|2|0.50)	GT:PL:DP:AD	0/1:230,0,255:63:35,28	0/1:255,0,255:69:28,41	1/1:255,180,0:66:1,65
